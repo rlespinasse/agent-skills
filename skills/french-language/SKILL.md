@@ -249,6 +249,22 @@ When generating any new file that will contain French text:
 5. **Validate before presenting** — re-read your generated content for
    missing accents before showing it to the user
 
+## Exit Criteria
+
+The task is done only when:
+
+- All user-facing text in scope was reviewed, including text inside SVG, Mermaid, and other formats
+- Identifiers, code, and technical keys were left unchanged
+- A validation pass (Step 4) ran after the fixes and found no remaining issues
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| Accents don't matter in diagrams | Missing accents are errors in every format |
+| It's an established anglicism, leave it | Check the Anglicisms section before keeping or changing it |
+| I'll translate the code identifiers too | Translate content, never identifiers or syntax |
+
 ## Important Guidelines
 
 - **Never remove accents** — if unsure whether a word needs an accent, keep it

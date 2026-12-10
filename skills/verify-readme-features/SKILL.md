@@ -132,6 +132,23 @@ Do **not** count documentation files as evidence — they are the claims, not th
 - **Plugin system**: Reword to "internal plugin loading" or document the extension API
 ```
 
+## Exit Criteria
+
+The task is done only when:
+
+- Every claim (and sub-claim) has a status and a cited `file:line`, or an explicit "not found"
+- The summary table lists all claims, none silently skipped
+- No file was modified without user approval
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| The file is named after the feature, so it is implemented | Names are not behavior; read the code (Step 2) |
+| The README is the spec, so it is correct | Docs are the claims, never the proof |
+| Most claims passed, so skip the rest | One unchecked claim is an unverified claim; report it as such |
+| I'll just fix the docs while I'm here | This is an audit; propose edits and wait for approval |
+
 ## Important Guidelines
 
 - **Always read the source code** — do not guess or assume from file names

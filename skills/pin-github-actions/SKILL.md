@@ -115,8 +115,8 @@ printf '%s\t%s\n' \
 Replace the `printf` input lines with the actual `owner/repo` and `current_ref` pairs
 extracted from the workflows.
 
-**Important:** Always use the **exact release tag** returned by the API (e.g., `v4.2.2`),
-never a major tag alias (e.g., `v4`). Major tags are mutable and move with each release.
+Use the **exact release tag** returned by the API (e.g., `v4.2.2`), not a major tag alias
+(e.g., `v4`): major tags are mutable and move with each release, so they would not pin anything.
 
 **Concurrency hint:** The API calls for each action are independent of each other. If your
 environment supports concurrent execution (parallel tool calls, background jobs, etc.),
@@ -269,6 +269,24 @@ Before applying any changes, present a clear summary:
 | Using unvalidated tag names or SHAs | Malformed values could be injected | Validate format before use (`v?N(.N)*`, 40-char hex) |
 | Resolving each action with separate API calls | Causes many tool calls and permission prompts | Use the batch resolution script to resolve all actions in one execution |
 | Checking updates without asking on already-pinned repos | Wastes API calls when user may not want updates | Ask the user first, then batch-resolve only if requested |
+
+## Exit Criteria
+
+The task is done only when:
+
+- Every `uses:` reference is a full commit SHA with a version comment, or is listed as an exception
+- Major version jumps are flagged to the user, not applied silently
+- Dependabot config validates and covers the `github-actions` ecosystem
+- The user confirmed the final diff
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| The tag is from a trusted org, no need to pin | Tags are mutable; trust is not a substitute for a SHA |
+| Latest version is always safe | Flag major jumps; they may break workflows |
+| I resolved the SHA from memory | Resolve each SHA from the API; never guess one |
+| Dependabot config is optional | Without it pins go stale and the security gain decays |
 
 ## Important Guidelines
 

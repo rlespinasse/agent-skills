@@ -209,6 +209,22 @@ Only include notes that are relevant — skip empty categories.
 | Guessing branch purpose from name | Branch names can be misleading | Always read the actual commits |
 | Making N separate tool calls per branch | Slow and wasteful | Use the batch script to collect all data in one pass |
 
+## Exit Criteria
+
+The task is done only when:
+
+- Every local branch appears in the report with all columns filled
+- Values come from git output gathered this run, not inferred
+- Branches needing action (gone remote, diverged, stale) have an actionable note
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| No need to fetch, local data is enough | Remote sync state is stale without a fetch; say so if skipped |
+| The branch name explains its content | Describe from commits and diff, not from the name |
+| I'll delete the merged branches to tidy up | This is a report; suggest, never delete |
+
 ## Important Guidelines
 
 - **Do not run `git fetch`** without user approval — report on local state only

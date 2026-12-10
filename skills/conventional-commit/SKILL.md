@@ -264,8 +264,9 @@ the commit should be created as a `fixup!` commit targeting the original commit 
    - Use `git log --oneline $(git merge-base HEAD origin/main)..HEAD -- <changed-files>` to find
      commits on the current branch that touched the same files
    - Pick the commit whose subject best matches the change being fixed
-   - **CRITICAL guardrail**: if the target commit is **not** in the branch range (i.e., it is on `main`
-     or before the branch point), **do not create a fixup commit**. Instead, inform the user and
+   - **Guardrail** (rewriting history shared with `main` is hard to undo):
+     if the target commit is **not** in the branch range (i.e., it is on `main` or before the branch point),
+     **do not create a fixup commit**. Instead, inform the user and
      create a normal commit with the appropriate type (e.g., `fix`, `ci`)
 3. **Create the fixup commit** — use `git commit --fixup <target-sha>`:
 
@@ -296,6 +297,24 @@ a1b2c3d feat(auth): add OAuth2 login flow
 # Fixup commit (auto-generated message):
 fixup! feat(auth): add OAuth2 login flow
 ```
+
+## Exit Criteria
+
+The task is done only when:
+
+- The commit type, scope, and subject follow the format rules and the subject is under the length limit
+- Unrelated staged changes were split or the user was told they are mixed
+- The user confirmed the message before the commit ran
+- `git log -1` shows the commit that was intended
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| It's a small change, `fix: update stuff` is fine | The subject must say what changed (see Subject Line Rules) |
+| Everything is staged, commit it all together | Check for multiple logical changes first (Step 2) |
+| I'll stage the remaining files too | Commit only what the user staged |
+| The user probably wants this message | Present and confirm (Step 7) |
 
 ## Important Guidelines
 

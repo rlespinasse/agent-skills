@@ -238,6 +238,24 @@ If a page is already in the right category but needs improvement to better follo
 2. Present suggested changes to the user
 3. Apply changes after approval
 
+## Exit Criteria
+
+The task is done only when:
+
+- Each page is classified into exactly one category, with the reasoning shown
+- Mixed-content pages are flagged with a split proposal
+- Prior classification decisions in the repo were respected
+- The user approved the proposed structure before any file was moved
+
+## Common Rationalizations
+
+| Excuse | Reality |
+| ------ | ------- |
+| This page does a bit of everything, keep it as is | Mixed content is the main failure Diataxis fixes; propose a split |
+| I'll restructure the folders to match the standard layout | Adapt to the existing layout and prior decisions (Adaptation Rules) |
+| Missing tutorial pages can be filled with how-to content | Each category serves a different need; list the gap instead |
+| Moving files is safe, links will follow | Update inbound links and verify none are broken |
+
 ## Important Guidelines
 
 - **Do not force the framework**: If the project is small and a single README covers everything

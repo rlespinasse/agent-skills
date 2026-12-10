@@ -65,6 +65,21 @@ description: Decision guide for the third-party Draw.io export ecosystem by @rle
 - `"Helps with exports"` — no context, no keywords
 - Missing scope boundaries when related skills exist
 
+## Writing Guidance
+
+Based on [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses): capable models
+do better with a goal and reasons than with scripted rituals.
+
+- **Give the goal, the reasons, and completion criteria.** Prescribe step order only when order or completeness matters.
+- **Explain each rule you keep** (when it applies and why). Remove rules the model no longer needs.
+- **Avoid boosters** (`IMPORTANT`, `MUST`, `CRITICAL`, `ALWAYS`). Keep hard rules for real boundaries
+  (security, destructive actions) and state the reason.
+- **Avoid redundant verification rituals.** Check finished work once against clear
+  criteria instead of re-checking each step.
+- **Avoid fixed token budgets or response-size targets.** They are model-specific and can cut work short.
+- **Prefer general tools** (shell, `gh`, `git`) over narrow single-purpose procedures.
+- **Do not mandate sub-agent delegation.** Say when delegating is worthwhile.
+
 ## Skill Directory Structure
 
 ```text
