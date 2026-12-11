@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.14.0](https://github.com/rlespinasse/agent-skills/compare/v1.13.9...v1.14.0) (2026-12-11)
+
+### Features
+
+* **skills:** add exit criteria and drop outdated harness patterns ([#75](https://github.com/rlespinasse/agent-skills/issues/75)) ([779b59d](https://github.com/rlespinasse/agent-skills/commit/779b59dc895eb1611036ecc6564ae1e5d77e5d24))
+
+### Build System
+
+* **deps:** bump taiki-e/install-action from 2.90.0 to 2.90.3 in the dependencies group ([#71](https://github.com/rlespinasse/agent-skills/issues/71)) ([2048f42](https://github.com/rlespinasse/agent-skills/commit/2048f42cbde74a5d20c16643e5f4fa0c4e8ecbc8))
+* **deps:** bump taiki-e/install-action from 2.90.3 to 2.90.5 in the dependencies group ([#72](https://github.com/rlespinasse/agent-skills/issues/72)) ([b08663b](https://github.com/rlespinasse/agent-skills/commit/b08663bc37eacc2f000efe81f7feee50e8b05c26))
+* **deps:** bump taiki-e/install-action from 2.90.5 to 2.90.8 in the dependencies group ([#73](https://github.com/rlespinasse/agent-skills/issues/73)) ([ccc190e](https://github.com/rlespinasse/agent-skills/commit/ccc190ef51255b69422fde225b975e70e0ea587c))
+* **deps:** bump taiki-e/install-action from 2.90.8 to 2.90.12 in the dependencies group ([#74](https://github.com/rlespinasse/agent-skills/issues/74)) ([9e62246](https://github.com/rlespinasse/agent-skills/commit/9e622464a6024a3d7b79eaf9fdece9808e74c4a8))
+* **deps:** bump the dependencies group with 2 updates ([#68](https://github.com/rlespinasse/agent-skills/issues/68)) ([53be6d4](https://github.com/rlespinasse/agent-skills/commit/53be6d444f7ce549a9b8e1d5d5efdd29a9145548))
+* **deps:** bump the dependencies group with 2 updates ([#70](https://github.com/rlespinasse/agent-skills/issues/70)) ([a6753c7](https://github.com/rlespinasse/agent-skills/commit/a6753c753d83f48b183200647c87731d39356e04))
+* **deps:** bump the dependencies group with 3 updates ([#69](https://github.com/rlespinasse/agent-skills/issues/69)) ([3328783](https://github.com/rlespinasse/agent-skills/commit/332878305326d0f4e8067307adf0aa68a35bf800))
+
 ## [1.13.9](https://github.com/rlespinasse/agent-skills/compare/v1.13.8...v1.13.9) (2026-10-20)
 
 ### Bug Fixes
