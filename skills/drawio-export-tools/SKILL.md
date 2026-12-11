@@ -13,21 +13,16 @@ description: Decision guide for the third-party Draw.io export ecosystem by @rle
 
 ## Response Strategy
 
-**ALWAYS start with context questions, then provide ONLY relevant section.**
+The right tool depends on the user's context (CI or local, single file or batch, customization needs),
+so learn that first and answer with the section that fits. A full option dump buries the answer
+and the user rarely needs it.
 
-### Initial Response Pattern
-
-```text
-1. Ask 2-3 targeted questions
-2. Provide solution for their specific case (300-500 tokens)
-3. Offer: "Need details on [X/Y/Z]? Just ask."
-```
-
-**DO NOT dump all options unless explicitly requested.**
+If the context is already clear from the request, answer directly. Otherwise ask the few
+questions that decide the choice, give the matching solution, and mention what else is available.
 
 ---
 
-## Quick Decision Flow (USE THIS FIRST)
+## Quick Decision Flow
 
 Ask these questions in order:
 
@@ -153,7 +148,7 @@ Read [references/advanced-and-rust.md](references/advanced-and-rust.md) and offe
 
 ---
 
-## Detailed Options (Provide ONLY When Asked)
+## Detailed Options (Read On Request)
 
 - Complete CLI flags or GitHub Action inputs: read [references/full-options.md](references/full-options.md)
 - Permission errors, timeouts, debug mode: read [references/troubleshooting.md](references/troubleshooting.md)
@@ -227,43 +222,6 @@ Or would you like a full overview? (This will be comprehensive)
 4. **Validate before executing** - Confirm understanding before running commands
 5. **No unsolicited extras** - Only create files if explicitly requested
 
-## Token Budget Guidelines
-
-- Initial response: 200-400 tokens (questions + context)
-- Targeted solution: 300-500 tokens (one section + examples)
-- Comprehensive (if requested): 1500-2000 tokens (multiple sections)
-- Default to smallest appropriate response
-
----
-
-## Conversation Flow Template
-
-```text
-User: [mentions draw.io export]
-
-Claude:
-1. Acknowledge + quick context
-2. Ask 2-3 targeted questions
-3. [Wait for answer]
-
-User: [provides context]
-
-Claude:
-1. Provide ONLY relevant section (300-500 tokens)
-2. Include 1-2 practical examples
-3. Offer: "Need [other option]? Just ask."
-4. If executing commands: confirm understanding first
-
-User: [follow-up or clarification]
-
-Claude:
-1. Provide additional requested details
-2. Or adjust solution based on clarification
-3. Still keep focused on their specific need
-```
-
----
-
 ## When User Asks Broad Questions
 
 **"What can I do?" / "How do I customize?" / "What are my options?"**
@@ -283,22 +241,6 @@ What's your specific use case?
 I'll provide the exact solution once I understand your goal.
 ```
 
-**Do NOT provide all 4 levels immediately**
+Present the levels only when the user's use case calls for them; start from the use case.
 
 ---
-
-## Success Metrics
-
-**Efficient conversation:**
-
-- 2-4 turns to solution
-- 500-1000 tokens per response
-- 0 rejected commands
-- 0 unsolicited file creation
-
-**Less efficient (avoid):**
-
-- 5+ turns to solution
-- 2000+ tokens per response
-- Trial-and-error commands
-- Creating files user didn't ask for
